@@ -1,0 +1,29 @@
+## GitHub Pages output
+# Keep: index.html, favicon.svg, assets/
+
+# Local notes / tooling
+AGENTS.md
+mise.toml
+
+# Source/design scratch dirs (not needed to serve the page)
+logo/
+oatmeal-mist-mona/
+tailwind-plus-spotlight/
+
+# OS / editor noise
+.DS_Store
+
+# Common JS tooling noise (no build step here, but ignore if created)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+.cache/
+.tmp/
+
+# Secrets
+.env
+.env.*

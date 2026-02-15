@@ -3,39 +3,833 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Coming Soon | Tretji Val</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Tretji Val, d.o.o. | Software Engineering by Miha Rekar</title>
+    <meta
+      name="description"
+      content="Tretji Val, d.o.o. is the company through which Miha Rekar builds and ships pragmatic software: Rails/Hotwire products, SaaS, integrations, and subscriptions."
+    />
+    <meta name="author" content="Miha Rekar" />
+    <meta name="theme-color" content="#fbf7ef" />
+    <meta property="og:title" content="Tretji Val, d.o.o." />
+    <meta
+      property="og:description"
+      content="Software engineering by Miha Rekar. Product-focused Rails/Hotwire builds, SaaS, integrations, and subscriptions."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,112.5,200..900;1,112.5,200..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Tailwind v4 in-browser engine (no build step).
+      // Docs: https://github.com/tailwindlabs/tailwindcss/tree/main/packages/@tailwindcss-browser
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Mona Sans", "ui-sans-serif", "system-ui"],
+              sans: ["Inter", "ui-sans-serif", "system-ui"],
+            },
+            colors: {
+              ink: {
+                50: "#f7f7f6",
+                100: "#efefed",
+                200: "#d9d9d6",
+                300: "#b8b8b3",
+                400: "#8f8f88",
+                500: "#6e6e67",
+                600: "#5a5a54",
+                700: "#4a4a44",
+                800: "#2b2b28",
+                900: "#1c1c1a",
+              },
+              sand: {
+                50: "#fbf7ef",
+                100: "#f6eddc",
+                200: "#e8d7b8",
+                300: "#d7bc89",
+                400: "#c3a05d",
+                500: "#b18a3f",
+                600: "#927133",
+                700: "#785c2b",
+                800: "#4b3a1d",
+                900: "#2a2011",
+              },
+              sea: {
+                50: "#eef7f7",
+                100: "#d8eeee",
+                200: "#b0dddd",
+                300: "#79c4c4",
+                400: "#4ea7a7",
+                500: "#328a8a",
+                600: "#287070",
+                700: "#235a5a",
+                800: "#1d4444",
+                900: "#162f2f",
+              },
+            },
+            boxShadow: {
+              soft: "0 20px 50px -20px rgba(28, 28, 26, 0.25), 0 0 0 1px rgba(28, 28, 26, 0.06)",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <style>
       :root {
         color-scheme: light;
+        --scroll-padding-top: 5.25rem;
+      }
+
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: #fbf7ef;
+        scroll-padding-top: var(--scroll-padding-top);
+      }
+
+      .font-display {
+        font-variation-settings: "wdth" 112.5;
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 8px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      .fade-up {
+        animation: fade-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .fade-up {
+          animation: none;
+        }
+      }
+
+      dialog.tv-dialog {
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
+      dialog.tv-dialog::backdrop {
+        background: rgba(28, 28, 26, 0.2);
       }
     </style>
   </head>
-  <body
-    class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white"
-  >
-    <div class="absolute inset-0">
+  <body class="min-h-screen font-sans bg-sand-50 text-ink-900">
+    <a
+      href="#main"
+      class="sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:py-2 focus:px-4 focus:text-sm focus:bg-white focus:rounded-full focus:not-sr-only focus:shadow-soft"
+    >
+      Skip to content
+    </a>
+    <div
+      class="fixed inset-0 pointer-events-none -z-10 bg-[linear-gradient(to_bottom,rgba(251,247,239,0.92),rgba(251,247,239,0.75),rgba(251,247,239,0.96))]"
+      aria-hidden="true"
+    ></div>
+    <header
+      class="sticky top-0 z-40 border-b border-ink-900/5 bg-sand-50/70 backdrop-blur"
+    >
       <div
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(99,102,241,0.25),transparent_35%),radial-gradient(circle_at_80%_10%,rgba(16,185,129,0.25),transparent_30%),radial-gradient(circle_at_50%_80%,rgba(56,189,248,0.2),transparent_30%)] blur-3xl"
-      ></div>
-    </div>
-
-    <div class="relative flex min-h-screen flex-col">
-      <main class="flex flex-1 items-center justify-center px-6 text-center">
-        <div
-          class="rounded-3xl border border-white/5 bg-white/5 px-10 py-12 shadow-2xl backdrop-blur"
-        >
-          <p class="text-sm uppercase tracking-[0.3em] text-slate-300">
-            Tretji Val
-          </p>
-          <h1 class="mt-4 text-5xl font-bold leading-tight sm:text-6xl">
-            Coming Soon
-          </h1>
+        class="flex justify-between items-center px-5 mx-auto w-full max-w-6xl h-(--scroll-padding-top)"
+      >
+        <a href="#top" class="flex items-center" aria-label="Tretji Val home">
+          <span class="leading-tight">
+            <span
+              class="block text-lg font-semibold tracking-tight font-display"
+              >Tretji Val</span
+            >
+          </span>
+        </a>
+        <nav class="flex flex-wrap gap-y-2 gap-x-4 items-center">
+          <a
+            class="text-sm font-semibold hover:underline text-ink-700 decoration-ink-900/20 underline-offset-4 hover:text-ink-900"
+            href="https://www.linkedin.com/in/miha-rekar"
+            target="_blank"
+          >
+            LinkedIn
+          </a>
+          <a
+            class="text-sm font-semibold hover:underline text-ink-700 decoration-ink-900/20 underline-offset-4 hover:text-ink-900"
+            href="https://mr.si/"
+            target="_blank"
+            rel="me"
+          >
+            Personal site
+          </a>
+          <a
+            class="text-sm font-semibold hover:underline text-ink-700 decoration-ink-900/20 underline-offset-4 hover:text-ink-900"
+            href="mailto:miha@tretjival.com"
+            target="_blank"
+          >
+            Contact
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="px-5 mx-auto w-full max-w-6xl">
+      <section id="top" class="py-16 sm:py-20">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-stretch">
+          <div class="lg:col-span-7">
+            <h1
+              class="mt-4 text-4xl font-semibold tracking-tight leading-tight sm:text-5xl fade-up font-display text-ink-900"
+              style="animation-delay: 80ms"
+            >
+              Build software that ships.
+            </h1>
+            <p
+              class="mt-5 max-w-2xl text-base leading-relaxed fade-up text-ink-700"
+              style="animation-delay: 160ms"
+            >
+              I’m Miha Rekar. Through Tretji Val, d.o.o. I help teams design,
+              build, and operate product-focused web apps - mostly with Ruby on
+              Rails, Hotwire, and a pragmatic approach to engineering.
+            </p>
+          </div>
+          <div class="lg:flex lg:col-span-5 lg:justify-center lg:items-center">
+            <img
+              src="assets/tretji-val-logo.svg"
+              alt="Tretji Val logo"
+              class="mx-auto w-full max-w-sm opacity-90 sm:max-w-md lg:max-w-lg"
+            />
+          </div>
         </div>
-      </main>
-      <footer class="mt-auto w-full pb-6 text-center text-sm text-slate-400">
-        &copy; Tretji Val 2025
-      </footer>
-    </div>
+        <div class="mt-48 fade-up" style="animation-delay: 320ms">
+          <div
+            class="grid grid-cols-2 gap-y-3 gap-x-6 sm:grid-cols-4 lg:grid-cols-8"
+          >
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Cliniko
+            </span>
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Uplisting
+            </span>
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Silverfin
+            </span>
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Toptal
+            </span>
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Advisable
+            </span>
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Mediately
+            </span>
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Ruby Slovenia
+            </span>
+            <span
+              class="text-sm font-semibold tracking-tight text-center font-display text-ink-700/80"
+            >
+              Parallel Passion
+            </span>
+          </div>
+        </div>
+      </section>
+      <section id="work" class="py-16 sm:py-20">
+        <h2 class="text-3xl font-semibold tracking-tight font-display">
+          Selected work
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-ink-700">
+          A mix of B2C and B2B: SaaS, CMS/CRM systems, and products that live in
+          production.
+        </p>
+        <div class="grid gap-5 mt-8 lg:grid-cols-2">
+          <article
+            class="p-7 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <div class="flex gap-6 justify-between items-start">
+              <h3 class="text-2xl font-semibold tracking-tight font-display">
+                Visualizer.coffee
+              </h3>
+              <a
+                class="py-1 px-3 text-xs font-semibold rounded-full border hover:bg-white shrink-0 border-ink-900/10 bg-sand-50 text-ink-800"
+                href="https://visualizer.coffee/"
+                target="_blank"
+              >
+                Visit
+              </a>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink-700">
+              This started as a tiny, bootstrapped experiment on a random
+              afternoon: I wanted a nicer way to share Decent Espresso shot
+              charts - something cleaner than screenshots and more useful than a
+              static image. I shipped a scrappy first version, posted it to the
+              community, and then just kept listening. One small improvement at
+              a time: better parsing, nicer charts, skins, accounts, mobile UX,
+              and a steady stream of quality-of-life polish. It grew completely
+              organically through word of mouth - people sharing links,
+              comparing shots, and pulling new users in - until it quietly
+              turned into a very successful side business with thousands of
+              users and millions of uploaded shots.
+            </p>
+          </article>
+          <article
+            class="p-7 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <div class="flex gap-6 justify-between items-start">
+              <h3 class="text-2xl font-semibold tracking-tight font-display">
+                European Coffee Trip Business
+              </h3>
+              <a
+                class="py-1 px-3 text-xs font-semibold rounded-full border hover:bg-white shrink-0 border-ink-900/10 bg-sand-50 text-ink-800"
+                href="https://business.europeancoffeetrip.com/"
+                target="_blank"
+              >
+                Visit
+              </a>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink-700">
+              A B2B SaaS platform built with European Coffee Trip: a custom
+              CMS/CRM with subscriptions, internal workflows, and dependable
+              data sync. The goal is operational leverage: a system that
+              supports day-to-day work while remaining maintainable as the
+              product evolves.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="services" class="py-16 sm:py-20">
+        <h2 class="text-3xl font-semibold tracking-tight font-display">
+          Services
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-ink-700">
+          A small, focused offering - optimized for speed, clarity, and
+          long-term maintainability.
+        </p>
+        <div class="grid gap-5 mt-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            class="p-6 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <h3 class="text-base font-semibold text-ink-900">
+              Product engineering
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              From a fuzzy idea to shipped feature: scope, architecture,
+              implementation, iteration.
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <h3 class="text-base font-semibold text-ink-900">
+              Rails + Hotwire
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              Modern Rails with Turbo/Stimulus and Tailwind, with a bias for
+              boring solutions.
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <h3 class="text-base font-semibold text-ink-900">
+              Subscriptions & billing
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              Stripe subscriptions, webhooks, invoicing flows,
+              upgrades/downgrades, edge cases.
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <h3 class="text-base font-semibold text-ink-900">
+              Integrations & data sync
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              Imports, automations, and dependable synchronization between
+              systems.
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <h3 class="text-base font-semibold text-ink-900">
+              Performance & ops
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              Profiling, caching, background jobs, and pragmatic database work.
+            </p>
+          </div>
+          <div
+            class="p-6 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <h3 class="text-base font-semibold text-ink-900">
+              Long-term maintainability
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-700">
+              Readable code, documentation, handover, and steady improvements.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="experience" class="py-16 sm:py-20">
+        <h2 class="text-3xl font-semibold tracking-tight font-display">
+          Experience
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-ink-700">
+          Remote-first roles across product engineering, integrations, and team
+          leadership.
+        </p>
+        <div
+          class="p-7 mt-8 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+        >
+          <ol role="list" class="divide-y divide-ink-900/10">
+            <li class="py-5 first:pt-0">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">RedGuava (Cliniko)</p>
+                  <p class="text-sm text-ink-700">Software Writer - Ruby</p>
+                </div>
+                <p class="text-sm text-ink-600">May 2024 - Present · Remote</p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Uplisting</p>
+                  <p class="text-sm text-ink-700">
+                    Integration Engineer - Ruby with Hanami
+                  </p>
+                </div>
+                <p class="text-sm text-ink-600">May 2023 - Apr 2024 · Remote</p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Advisable.com</p>
+                  <p class="text-sm text-ink-700">
+                    Senior Software Engineer - Ruby, Hotwire, Shape Up
+                  </p>
+                </div>
+                <p class="text-sm text-ink-600">Sep 2020 - Sep 2022 · Remote</p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Silverfin</p>
+                  <p class="text-sm text-ink-700">
+                    Engineering Manager and Software Engineer - Ruby on Rails
+                  </p>
+                </div>
+                <p class="text-sm text-ink-600">Feb 2018 - Aug 2020 · Remote</p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Toptal</p>
+                  <p class="text-sm text-ink-700">
+                    Team Lead and Software Engineer - Ruby on Rails
+                  </p>
+                </div>
+                <p class="text-sm text-ink-600">Apr 2015 - Dec 2017 · Remote</p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Mediately</p>
+                  <p class="text-sm text-ink-700">
+                    Senior Developer - Ruby on Rails
+                  </p>
+                </div>
+                <p class="text-sm text-ink-600">
+                  Mar 2014 - Sep 2014 · Ljubljana
+                </p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Parallel Passion</p>
+                  <p class="text-sm text-ink-700">
+                    Creator & host - archived podcast
+                  </p>
+                </div>
+                <p class="text-sm text-ink-600">Archived · Online</p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">
+                    Slovenia Ruby User Group
+                  </p>
+                  <p class="text-sm text-ink-700">Founder & lead organizer</p>
+                </div>
+                <p class="text-sm text-ink-600">
+                  Dec 2013 - Jul 2020 · Ljubljana
+                </p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Innovatif</p>
+                  <p class="text-sm text-ink-700">Senior Developer - PHP</p>
+                </div>
+                <p class="text-sm text-ink-600">
+                  May 2010 - Nov 2011 · Ljubljana
+                </p>
+              </div>
+            </li>
+            <li class="py-5">
+              <div
+                class="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-start"
+              >
+                <div>
+                  <p class="font-semibold text-ink-900">Smart Com d.o.o.</p>
+                  <p class="text-sm text-ink-700">Developer - PHP</p>
+                </div>
+                <p class="text-sm text-ink-600">
+                  Jun 2007 - Sep 2008 · Ljubljana
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="recommendations" class="py-16 sm:py-20">
+        <h2 class="text-3xl font-semibold tracking-tight font-display">
+          Recommendations
+        </h2>
+        <template id="tv-recommendation-template">
+          <figure
+            class="p-7 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+          >
+            <blockquote
+              class="text-sm leading-relaxed text-ink-800"
+              data-tv-quote
+            ></blockquote>
+            <figcaption class="flex flex-col gap-1 mt-5">
+              <span
+                class="text-xs font-semibold text-ink-600"
+                data-tv-byline
+              ></span>
+              <span class="text-xs text-ink-600" data-tv-meta></span>
+            </figcaption>
+          </figure>
+        </template>
+        <div
+          id="tv-recommendations-grid"
+          class="grid gap-5 mt-8 lg:grid-cols-2"
+        ></div>
+      </section>
+      <section id="faq" class="py-16 sm:py-20">
+        <h2 class="text-3xl font-semibold tracking-tight font-display">FAQ</h2>
+        <div
+          class="px-7 mt-6 rounded-3xl border divide-y divide-ink-900/10 border-ink-900/10 bg-white/70 shadow-soft"
+        >
+          <div class="py-5">
+            <h3 class="text-sm font-semibold text-ink-900">
+              What projects fit best?
+            </h3>
+            <p class="mt-3 text-sm text-ink-700">
+              SaaS products, Rails modernization, performance optimization, and
+              integrations/subscriptions that need to be correct and
+              maintainable.
+            </p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-sm font-semibold text-ink-900">
+              What stack do you use?
+            </h3>
+            <p class="mt-3 text-sm text-ink-700">
+              Ruby on Rails, Hotwire, Tailwind, and Postgres.
+            </p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-sm font-semibold text-ink-900">
+              How do you work with teams?
+            </h3>
+            <p class="mt-3 text-sm text-ink-700">
+              Async by default, short calls when needed, and decisions
+              documented. Less ceremony, more shipping.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="imprint" class="py-12 sm:py-16">
+        <h2 class="text-3xl font-semibold tracking-tight font-display">
+          Imprint
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-ink-700">
+          Company details for invoicing and formal communication.
+        </p>
+        <div
+          class="p-7 mt-8 rounded-3xl border border-ink-900/10 bg-white/70 shadow-soft"
+        >
+          <dl class="grid grid-cols-1 gap-4 text-sm">
+            <div class="px-4 rounded-2xl bg-sand-50">
+              <dt class="text-ink-600">Legal name</dt>
+              <dd class="mt-1 font-semibold text-ink-900">
+                Tretji val, razvoj programske opreme, informacijsko svetovanje
+                in kavni projekti, d.o.o.
+              </dd>
+            </div>
+            <div class="px-4 rounded-2xl bg-sand-50">
+              <dt class="text-ink-600">Short name</dt>
+              <dd class="mt-1 font-semibold text-ink-900">
+                Tretji Val, d.o.o.
+              </dd>
+            </div>
+            <div class="px-4 rounded-2xl bg-sand-50">
+              <dt class="text-ink-600">Business address</dt>
+              <dd class="mt-1 font-semibold text-ink-900">
+                Ljubljana, Celovška cesta 127, 1000 Ljubljana
+              </dd>
+            </div>
+            <div class="px-4 rounded-2xl bg-sand-50">
+              <dt class="text-ink-600">VAT / tax number</dt>
+              <dd class="mt-1 font-semibold text-ink-900">SI30929474</dd>
+            </div>
+            <div class="px-4 rounded-2xl bg-sand-50">
+              <dt class="text-ink-600">Company registration number</dt>
+              <dd class="mt-1 font-semibold text-ink-900">7399545000</dd>
+            </div>
+            <div class="px-4 rounded-2xl bg-sand-50">
+              <dt class="text-ink-600">IBAN</dt>
+              <dd class="mt-1 font-semibold text-ink-900">
+                LT41 3250 0035 7915 7808 (REVOLT21)
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-ink-900/5 bg-sand-50/70">
+      <div
+        class="flex flex-col gap-4 py-10 px-5 mx-auto w-full max-w-6xl text-sm text-center sm:flex-row sm:justify-between sm:items-center sm:text-left text-ink-700"
+      >
+        <p>&copy; <span id="year"></span> Tretji Val, d.o.o.</p>
+        <p class="flex flex-wrap gap-y-2 gap-x-4 justify-center sm:justify-end">
+          <a
+            class="underline decoration-ink-900/20 underline-offset-4 hover:text-ink-900"
+            href="https://visualizer.coffee/"
+            target="_blank"
+          >
+            visualizer.coffee
+          </a>
+          <a
+            class="underline decoration-ink-900/20 underline-offset-4 hover:text-ink-900"
+            href="https://mr.si/"
+            target="_blank"
+          >
+            mr.si
+          </a>
+        </p>
+      </div>
+    </footer>
+    <script>
+      (() => {
+        let yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Recommendations: keep all quotes in JS, show a random set.
+        let recommendations = [
+          {
+            quote:
+              "Miha is not only an incredibly versatile and able developer but also an excellent coworker, and wonderful person in general. His attitude towards challenges, issues, and potential problems has been nothing short of optimistic and he's completed them all to a great standard. He also squashed potential future bugs in advance of them occurring and mitigated through process where required. Where questions arose, his collaboration and understanding shone through to find an amicable and efficient solution. I can highly and wholeheartedly recommend Miha.",
+            byline: "— Dan Kavanagh",
+            meta: "Uplisting.io General Manager",
+            url: "https://www.linkedin.com/in/dan-k-94083097/",
+          },
+          {
+            quote:
+              "Miha somehow manages to capture all the best characteristics of the stereotypical hardcore software engineer without all the bad characteristics that often go along with them. He really cares about his craft - keeping up to date on everything, being at the forefront of new ideas, and thinking deeply about it - but he also cares about other stuff too, with a wide variety of interests & hobbies, even creating a podcast about the interests of software engineers! He really cares about doing things right - about executing to a high standard and following best practices - but he's also highly pragmatic, willing to challenge convention and be flexible when it makes sense. Basically, he's a really, really great guy.",
+            byline: "— Peter O'Malley",
+            meta: "Advisable CEO",
+            url: "https://www.linkedin.com/in/peteromalley1/",
+          },
+          {
+            quote:
+              "It's nice to work with Miha. He has his own opinion on things and is not afraid to speak out about it. Miha is able to strike the right balance between coding and leading the team, which is crucial in the small focused teams we work with at Silverfin. He's a great example of someone who's completely adapted to working remotely.",
+            byline: "— Tim Vandecasteele",
+            meta: "Silverfin CEO",
+            url: "https://www.linkedin.com/in/timvandecasteele/",
+          },
+          {
+            quote:
+              "I had a pleasure to work with Miha; and if I am not mistaken, he was my very first remote team lead. He is self-organized and profound in web technologies. I learned a lot from him and his experience. His leadership skills are great and he can teach people how to do remote work the best. Miha is very friendly and welcoming person when you know him closely.",
+            byline: "— Sergey Kuznetsov",
+            meta: "Toptal Frontend Developer",
+            url: "https://www.linkedin.com/in/kuznetsovsg/",
+          },
+          {
+            quote:
+              "A pleasure to work with! Serious and funny at the same time :)",
+            byline: "— Sven Geirnaert",
+            meta: "Silverfin Product Developer",
+            url: "https://www.linkedin.com/in/svengeirnaert/",
+          },
+          {
+            quote:
+              "Miha and I mostly interacted as team leads of our own teams when the work of our teams overlapped or we collaborated on a project. Miha is one of those senior engineers that also possess a very high level of product management skills. I've seen him shift from gathering requirements and fleshing out the roadmap with stakeholders to doing low-level optimizations of the code. He excelled at both. He is also one of the most proactive people I know and puts great emphasis on doing quality work. I would be very happy to work with Miha again and would strongly recommend him to any company looking for a great team lead, senior engineer or a product manager.",
+            byline: "— Radan Skoric",
+            meta: "Silverfin Engineering Manager",
+            url: "https://www.linkedin.com/in/radanskoric/",
+          },
+          {
+            quote:
+              "Miha is the best team leader I have ever had. He's extremely dedicated to his team, creating a great team atmosphere where people feel appreciated and not overburdened with mundane tasks. He is also one of the few team leaders who, if needed, does the boring jobs instead of always delegating them. In addition he is one of the best developers I have ever worked with. Any team would be glad to have Miha as a leader or as a member.",
+            byline: "— Andrius Chamentauskas",
+            meta: "Toptal Backend Developer",
+            url: "https://www.linkedin.com/in/andriusch/",
+          },
+          {
+            quote:
+              "Miha was my colleague as a Team Lead for 2 years in Toptal. I'd like to acknowledge his leadership skills - Miha is a good communicator, with a perfect sense of the bigger picture, and a rare ability to navigate around various external limitations. His teams always provided excellent feedback for Miha as well. Would love to work with Miha anytime in the future again.",
+            byline: "— Vidmantas Kabošis",
+            meta: "Toptal Director of Engineering",
+            url: "https://www.linkedin.com/in/vidmantask/",
+          },
+          {
+            quote:
+              "Miha is one of the best developers I've ever worked with - he possesses a rather rare combination of great technical skills, great communication skills, charisma, emotional intelligence and passion for product development. All of this naturally translated into him being an awesome team lead at our company, beloved by his team, his peers, his managers and the stakeholders. His open and direct style of communication made it very easy for me and everyone else to work with him. I certainly hope our professional paths are going to cross again, but in the mean time I can assure you that you likely need him on your team!",
+            byline: "— Bozhidar Batsov",
+            meta: "Toptal VP of Engineering",
+            url: "https://www.linkedin.com/in/bbatsov/",
+          },
+          {
+            quote:
+              "I had a pleasure to work with Miha in many shapes and forms: we pair-programmed, shadowed each other's interviews of candidates, ran together, and I have been a part of a team Miha started at his own initiative. Miha is driven, deeply cares about results, has outstanding communication skills, and leads by example.",
+            byline: "— Damir Zekic",
+            meta: "Toptal Team Lead",
+            url: "https://www.linkedin.com/in/damirzekic/",
+          },
+          {
+            quote:
+              "I was lucky to work in Miha’s team. He is the mixture of charisma, leadership and geekness. With perfect technical skills, these made Miha a perfect team leader. He was constantly caring about his team’s mood, health and productivity, helping to solve any obstacle or technical problem we faced.",
+            byline: "— Boris Gvozdev",
+            meta: "Toptal Backend Developer",
+            url: "https://www.linkedin.com/in/boris-g-3501866b/",
+          },
+          {
+            quote:
+              "Miha is a top developer on senior level. He is a very good team player and moves projects, code and people forward. Not to forget that he's a super tourist guide.",
+            byline: "— Daniel Schlegel",
+            meta: "Silp DevOps",
+            url: "https://www.linkedin.com/in/daniel-schlegel-90429a2b/",
+          },
+          {
+            quote:
+              "Miha is one of those rare developers that quickly understands the business needs of the customer. He's also a very effective communicator who makes no promises he can't keep. I'm looking forward to working with him again soon!",
+            byline: "— Aleks Jakulin",
+            meta: "Data.Flowers Founder & President",
+            url: "https://www.linkedin.com/in/jakulin/",
+          },
+          {
+            quote:
+              "Miha helped us rewrite large parts of our backend, greatly simplifying the code, making it more readable and much more maintainable. His tasks varied from building robust APIs for our databases, building scrapers of various websites, and even front-end work. A very positive experience.",
+            byline: "— Blaž Triglav",
+            meta: "Mediately CEO",
+            url: "https://www.linkedin.com/in/blaztriglav/",
+          },
+          {
+            quote:
+              "Very curious, funny, multi skilled & talented guy with marvelous gift for eye catching photos! He strives for working software over comprehensive documentation. So agile! ;)",
+            byline: "— Boris Veler",
+            meta: "Innovatif Project Manager",
+            url: "https://www.linkedin.com/in/borisveler/",
+          },
+          {
+            quote:
+              "Quick on his feet and very resourceful with excellent improvisation skills.",
+            byline: "— Domen Savič",
+            meta: "Innovatif Project Manager",
+            url: "https://www.linkedin.com/in/domen/",
+          },
+          {
+            quote:
+              "Miha Rekar is able to catch the right moment and still make people look good. Professional, hard-working, talented guy.",
+            byline: "— Urska Majdic",
+            meta: "Singer",
+            url: "https://www.linkedin.com/in/urskamajdic/",
+          },
+        ];
+
+        function shuffleInPlace(arr) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            let tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+          }
+          return arr;
+        }
+
+        let grid = document.getElementById("tv-recommendations-grid");
+        let tpl = document.getElementById("tv-recommendation-template");
+        if (grid && tpl && tpl.content) {
+          let visible = shuffleInPlace(recommendations.slice()).slice(0, 4);
+
+          grid.innerHTML = "";
+          for (let item of visible) {
+            let node = tpl.content.cloneNode(true);
+            let quoteEl = node.querySelector("[data-tv-quote]");
+            let bylineEl = node.querySelector("[data-tv-byline]");
+            let metaEl = node.querySelector("[data-tv-meta]");
+            if (quoteEl) quoteEl.textContent = "“" + item.quote + "”";
+            if (bylineEl) bylineEl.textContent = item.byline;
+            if (metaEl) metaEl.textContent = item.meta || "";
+            grid.appendChild(node);
+          }
+        }
+      })();
+    </script>
   </body>
 </html>
